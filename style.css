@@ -1,0 +1,552 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    background-color: #000000;
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    height: 100%;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* Зона наведения слева */
+.sidebar-trigger {
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 72px;
+    width: 20px;
+    z-index: 100;
+}
+
+/* Левая панель */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 1000px;
+    width: 72px;
+    background-color: #0f0f0f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px 0;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease 0.15s;
+    z-index: 99;
+}
+
+.sidebar-trigger:hover ~ .sidebar,
+.sidebar:hover {
+    transform: translateX(0);
+    transition-delay: 0s;
+}
+
+.sidebar-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #a6fcc7 0%, #55f770 100%);
+    border-radius: 12px;
+}
+
+.sidebar-plus {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgb(224, 224, 224);
+    margin-top: 12px;
+    margin-bottom: 25px;
+    border: 1px solid #1f1f1f;
+    border-radius: 50%;
+    background-color: #1f1f1f;
+}
+
+.sidebar-plus svg {
+    width: 22px;
+    height: 22px;
+}
+
+/* Основная область */
+.main {
+    flex: 1;
+    margin-left: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    transition: margin-left 0.3s ease 0.15s;
+    position: relative;
+}
+
+.sidebar-trigger:hover ~ .main,
+.sidebar:hover ~ .main {
+    margin-left: 72px;
+    transition-delay: 0s;
+}
+
+/* Верхняя панель */
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 24px;
+    background-color: #000000;
+    height: 85px;
+    gap: 24px;
+}
+
+.topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.topbar-center {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    max-width: 600px;
+    
+}
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+    
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    color:  rgb(224, 224, 224);
+    cursor: pointer;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: color 0.2s;
+}
+
+.icon-btn:hover {
+    color: #fff;
+}
+
+.home-btn {
+    color:  rgb(224, 224, 224);
+}
+
+.search-dropdown-wrap {
+    flex: 1;
+    min-width: 0;
+    position: relative;
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #282828;
+    border-radius: 30px;
+    padding: 10px 16px;
+    width: 100%;
+}
+
+.search-icon {
+    flex-shrink: 0;
+    color: rgb(224, 224, 224);
+}
+
+.search-input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+}
+
+.search-input::placeholder {
+    color: #818181;
+}
+
+.profile-btn {
+    width: 40px;
+    height: 40px;
+    background-color: rgb(175, 255, 56);
+    color: #fff;
+    border-radius: 50%;
+}
+
+.profile-btn svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Контент */
+.content {
+    flex: 1;
+    background-color: #000000;
+    overflow-y: auto;
+    display: flex;
+    min-height: 0;
+}
+
+.cards-container {
+    display: flex;
+    gap: 24px;
+    padding: 0 24px;
+    width: 100%;
+    height: 100%;
+}
+
+.card {
+    min-width: 0;
+    background-color: #111111;
+    border-radius: 30px;
+}
+
+.card:nth-child(1) {
+    flex: 2.2;
+}
+
+.card:nth-child(2) {
+    flex: 0.8;
+}
+
+/* Первая плашка — рекомендованные треки */
+.card-featured {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.card-tracks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.track-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.track-row:hover {
+    background: rgba(255,255,255,0.08);
+}
+
+.track-cover {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.track-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.track-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-artist {
+    font-size: 13px;
+    color: #b3b3b3;
+}
+
+.card-empty {
+    color: #727272;
+    padding: 16px;
+}
+
+/* Нижняя панель плеера */
+.player-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 24px 20px;
+    background-color: #000000;
+    min-height: 100px;
+}
+
+.player-time {
+    display: none;
+}
+
+.player-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.player-controls .icon-btn {
+    color:  rgb(224, 224, 224);
+}
+
+.player-controls .icon-btn.play-btn{
+    color: #000000;
+}
+
+.play-btn {
+    width: 38px;
+    height: 38px;
+    border: 1px solid rgb(224, 224, 224);
+    background-color: rgb(224, 224, 224);
+}
+
+.play-btn:hover {
+    transform: scale(1.08);
+    color: #fff;
+}
+
+.player-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 500px;
+}
+
+.player-current-time {
+    font-size: 12px;
+    color: #b3b3b3;
+    min-width: 32px;
+}
+
+.player-progress {
+    flex: 1;
+    height: 4px;
+    background-color: #535353;
+    border-radius: 2px;
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.player-progress-fill {
+    width: 15%;
+    height: 100%;
+    background-color: #b3b3b3;
+    border-radius: 2px;
+    transition: background-color 0.2s;
+}
+
+.player-progress:hover .player-progress-fill {
+    background-color: #1db954;
+}
+
+/* Результаты поиска */
+.search-results {
+    flex-wrap: wrap;
+}
+
+.search-result-card {
+    flex: 1;
+    min-width: 140px;
+    max-width: 200px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.search-result-card .card-img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.search-result-card .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.search-result-card .card-type {
+    font-size: 12px;
+    color: #b3b3b3;
+}
+
+.search-empty,
+.search-error {
+    padding: 24px;
+    color: #b3b3b3;
+}
+
+/* Окно поиска — выпадает из строки поиска */
+.search-overlay {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 12px);
+    width: 100%;
+    min-width: 280px;
+    max-height: 400px;
+    background-color: #282828;
+    border-radius: 30px;
+    z-index: 100;
+    padding: 12px;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.search-overlay::-webkit-scrollbar {
+    display: none;
+}
+
+.search-overlay.active {
+    display: flex;
+}
+
+.search-suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 6px;
+    cursor: pointer;
+    border-radius: 30px;
+    color: #e0e0e0;
+}
+
+.search-suggestion-item:hover {
+    background: rgba(255,255,255,0.05);
+    color: #fff;
+}
+
+.search-suggestion-item .search-icon-sm {
+    color: #727272;
+    flex-shrink: 0;
+}
+
+.search-suggestion-item:hover .search-icon-sm {
+    color: #b3b3b3;
+}
+
+.search-suggestion-item span {
+    font-size: 15px;
+}
+
+.search-suggestion-item b {
+    font-weight: 600;
+    color: #fff;
+}
+
+.search-artist-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 6px;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+.search-artist-item:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.search-artist-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.search-artist-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.search-artist-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.search-artist-label {
+    font-size: 12px;
+    color: #b3b3b3;
+    margin-top: 2px;
+}
+
+.search-artist-follow {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.search-artist-follow:hover {
+    transform: scale(1.03);
+}
+
+.search-artist-follow.following {
+    background: transparent;
+    color: #b3b3b3;
+    border: 1px solid #535353;
+}
+
+.search-section-label {
+    font-size: 11px;
+    color: #727272;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 10px 0 6px;
+}
+
+.search-section-label:first-child {
+    margin-top: 0;
+}
+
+.search-overlay-loading,
+.search-overlay-empty {
+    color: #727272;
+    padding: 24px 0;
+    font-size: 15px;
+}
+
